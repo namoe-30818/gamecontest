@@ -209,4 +209,1348 @@
     padding: 5px 9px;
     border-radius: 6px;
     font-size: 11px;
-    font
+    font-weight: 700;
+    background: #2b3c44;
+    color: #eef2e6;
+    border: 1px solid #526a73;
+    white-space: nowrap;
+  }
+  .mini-btn.gold { background: #7e611c; border-color: #e6c665; color: #fff8dc; }
+  .mini-btn.red { background: #7a2923; border-color: #d96b62; color: #ffecea; }
+
+  /* D-패드 */
+  .dpad {
+    position: fixed;
+    left: 12px;
+    bottom: 12px;
+    width: 114px;
+    height: 114px;
+    z-index: 25;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    gap: 3px;
+  }
+  .dpad button {
+    background: rgba(20, 30, 36, 0.78);
+    border: 1px solid rgba(220, 205, 145, 0.45);
+    border-radius: 8px;
+    color: #f0e6c2;
+    font-size: 15px;
+    font-weight: 800;
+  }
+  .dpad button:active { background: rgba(140, 109, 35, 0.9); }
+
+  /* 하단 유닛 / 명령 바 */
+  .hud-bottom {
+    position: fixed;
+    right: 12px;
+    bottom: 12px;
+    left: 136px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 8px;
+    z-index: 25;
+    pointer-events: none;
+  }
+  .unit-card {
+    pointer-events: auto;
+    background: rgba(14, 21, 25, 0.9);
+    border: 1px solid rgba(205, 185, 118, 0.42);
+    border-radius: 10px;
+    padding: 8px 10px;
+    min-width: 195px;
+    max-width: 270px;
+    font-size: 11px;
+  }
+  .unit-card h3 {
+    margin: 0 0 3px;
+    font-size: 12px;
+    color: #f3d87d;
+  }
+  .unit-card p {
+    margin: 2px 0;
+    color: #d1dbc9;
+  }
+  .cmd-grid {
+    pointer-events: auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 5px;
+    max-width: 390px;
+  }
+  .cmd-btn {
+    padding: 7px 9px;
+    border-radius: 7px;
+    font-size: 11px;
+    font-weight: 700;
+    background: rgba(34, 48, 56, 0.92);
+    color: #f0f4e8;
+    border: 1px solid #59727c;
+  }
+  .cmd-btn:active { transform: scale(0.96); background: #8c6d23; }
+  .cmd-btn.artillery { background: #6b3b19; border-color: #f09e54; }
+  .cmd-btn.air { background: #1e4b66; border-color: #6bc2f5; }
+  .cmd-btn.bomb { background: #662020; border-color: #f07575; }
+  .cmd-btn.aa { background: #3b4f26; border-color: #a6db6b; }
+  .cmd-btn.battle { background: #735a1a; border-color: #f5d873; }
+
+  .toast {
+    position: fixed;
+    top: 52px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(15, 22, 26, 0.92);
+    border: 1px solid #e6c665;
+    color: #fff2c2;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    z-index: 60;
+    pointer-events: none;
+    white-space: nowrap;
+  }
+
+  /* 3. 3D CAD 설계도면 뷰어 모달 */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(6, 10, 14, 0.86);
+    z-index: 80;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px;
+  }
+  .modal-box {
+    width: 100%;
+    max-width: 760px;
+    height: 92dvh;
+    background: #101920;
+    border: 1px solid #c9b060;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .modal-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 14px;
+    background: #16222b;
+    border-bottom: 1px solid #2f434e;
+    font-size: 13px;
+    font-weight: 800;
+    color: #f3dc8c;
+  }
+  .cad-body {
+    flex: 1;
+    position: relative;
+    background: radial-gradient(circle at center, #142838 0%, #09131b 100%);
+    overflow: hidden;
+  }
+  #cadCanvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+    touch-action: none;
+  }
+  .cad-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    padding: 8px 12px;
+    background: #131e26;
+    border-top: 1px solid #2f434e;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .cad-tabs { display: flex; gap: 4px; flex-wrap: wrap; }
+  .cad-info {
+    position: absolute;
+    left: 10px;
+    top: 10px;
+    background: rgba(8, 16, 24, 0.78);
+    border: 1px solid rgba(110, 190, 240, 0.45);
+    border-radius: 8px;
+    padding: 6px 9px;
+    font-size: 11px;
+    color: #bce4ff;
+    pointer-events: none;
+  }
+
+  /* 설정 모달 */
+  .settings-body {
+    padding: 14px 16px;
+    overflow-y: auto;
+    font-size: 12px;
+    color: #dce4d5;
+    line-height: 1.5;
+  }
+  .settings-body a { color: #7bc8ff; text-decoration: none; }
+  .setting-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #253640;
+  }
+
+  /* 4. 3D 전장 (1분 작전) */
+  #battle3dCanvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+    touch-action: none;
+  }
+  .b3d-hud {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    height: 44px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 12px;
+    background: rgba(12, 16, 18, 0.85);
+    border-bottom: 1px solid #b5984a;
+    z-index: 30;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .b3d-bottom {
+    position: fixed;
+    bottom: 10px; left: 12px; right: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    z-index: 30;
+    pointer-events: none;
+  }
+  .b3d-cmds {
+    pointer-events: auto;
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+  .b3d-tip {
+    pointer-events: none;
+    background: rgba(10, 16, 18, 0.78);
+    border: 1px solid rgba(220, 200, 130, 0.35);
+    border-radius: 8px;
+    padding: 6px 10px;
+    font-size: 11px;
+    color: #e6e0c8;
+  }
+</style>
+</head>
+<body>
+
+<div id="rotate-overlay">
+  <div class="rotate-icon"></div>
+  <h2>휴대폰을 가로로 돌려주세요</h2>
+  <p style="font-size:13px; color:#b8c2ad; margin-top:6px;">'1939 역사 바꾸기'는 모바일 가로 화면 전용 전략 게임입니다.</p>
+</div>
+
+<!-- 1. 야전 로비 -->
+<div id="lobby-screen" class="screen">
+  <canvas id="lobbyCanvas"></canvas>
+  <div class="lobby-ui">
+    <div class="lobby-top">
+      <div class="game-title">
+        <h1>1939 역사 바꾸기</h1>
+        <p>1939: ALTERING HISTORY · BRITISH COMMAND</p>
+      </div>
+      <div class="stat-pill uk" id="lobby-audio-badge">🔊 사운드 준비</div>
+    </div>
+
+    <div class="lobby-panel">
+      <div style="font-size:11px; color:#e6d8a8; margin-bottom:5px; font-weight:700;">작전 난이도</div>
+      <div class="diff-row">
+        <button class="diff-btn" data-diff="쉬움" onclick="setDiff('쉬움')">쉬움</button>
+        <button class="diff-btn active" data-diff="중간" onclick="setDiff('중간')">중간</button>
+        <button class="diff-btn" data-diff="어려움" onclick="setDiff('어려움')">어려움</button>
+        <button class="diff-btn" data-diff="헬" onclick="setDiff('헬')">헬</button>
+      </div>
+      <div class="lobby-actions">
+        <button class="btn-primary" onclick="startGame()">▶ 작전 시작</button>
+        <button class="btn-secondary" onclick="openSettings()">⚙ 설정</button>
+        <button class="btn-secondary" onclick="showToast('브라우저 탭을 닫으면 종료됩니다.')">나감</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 2. 2D 전략 지도 -->
+<div id="map-screen" class="screen hidden">
+  <canvas id="mapCanvas"></canvas>
+  <div class="hud-top">
+    <div class="hud-stats">
+      <div class="stat-pill uk" id="hud-london">🇬🇧 런던 방어 100%</div>
+      <div class="stat-pill" id="hud-res">⚙️ 물자 180</div>
+      <div class="stat-pill" id="hud-bomb">💣 랭커스터 100%</div>
+      <div class="stat-pill warn" id="hud-enemy">적군 6</div>
+    </div>
+    <div class="hud-top-btns">
+      <button class="mini-btn gold" onclick="openCadModal()">📐 3D 도면</button>
+      <button class="mini-btn" onclick="openSettings()">⚙</button>
+      <button class="mini-btn red" onclick="backToLobby()">로비</button>
+    </div>
+  </div>
+
+  <!-- 터치 D-패드 -->
+  <div class="dpad">
+    <div></div>
+    <button onpointerdown="dpadMove(0, -1)">▲</button>
+    <div></div>
+    <button onpointerdown="dpadMove(-1, 0)">◀</button>
+    <button onpointerdown="centerMap()">●</button>
+    <button onpointerdown="dpadMove(1, 0)">▶</button>
+    <div></div>
+    <button onpointerdown="dpadMove(0, 1)">▼</button>
+    <div></div>
+  </div>
+
+  <div class="hud-bottom">
+    <div class="unit-card" id="unit-info-card">
+      <h3>부대를 터치하여 선택</h3>
+      <p>· 전차/보병/대공포는 바다를 건널 수 없음</p>
+      <p>· 항공기는 <b>대공포·전투기</b>만 요격 가능</p>
+    </div>
+    <div class="cmd-grid">
+      <button class="cmd-btn artillery" onclick="fireArtillery()">🎯 포격 (전차1격파)</button>
+      <button class="cmd-btn air" onclick="callAirSupport()">✈️ 공중지원</button>
+      <button class="cmd-btn bomb" onclick="callLancasterBomb()">💣 랭커스터 폭격</button>
+      <button class="cmd-btn aa" onclick="fireAAVolley()">🎯 대공포 사격</button>
+      <button class="cmd-btn" onclick="recruitUnit('tank')">+처칠 A22 (60)</button>
+      <button class="cmd-btn" onclick="recruitUnit('aa')">+대공포 (40)</button>
+      <button class="cmd-btn battle" onclick="enterBattle3D()">⚔ 1분 3D 전장</button>
+    </div>
+  </div>
+</div>
+
+<!-- 3. 3D 전장 (1분 작전) -->
+<div id="battle3d-screen" class="screen hidden">
+  <canvas id="battle3dCanvas"></canvas>
+  <div class="b3d-hud">
+    <div id="b3d-timer" style="color:#f5d873;">⏱ 01:00</div>
+    <div id="b3d-score" style="color:#9cd4ff;">격파 0 · 아군 4</div>
+    <button class="mini-btn red" onclick="exitBattle3D('전략 지도 복귀')">복귀</button>
+  </div>
+  <div class="b3d-bottom">
+    <div class="b3d-tip">전장 터치: 아군 처칠/보병 이동·사격 지시<br/>대공포·스핏파이어만 적 항공기 요격</div>
+    <div class="b3d-cmds">
+      <button class="cmd-btn artillery" onclick="b3dArtillery()">🎯 포격 (전차1격파)</button>
+      <button class="cmd-btn aa" onclick="b3dAAFire()">🎯 대공포 사격</button>
+      <button class="cmd-btn air" onclick="b3dAirStrike()">✈️ 스핏파이어 지원</button>
+      <button class="cmd-btn" onclick="b3dWeaponTest('rifle')">🔫 소총</button>
+      <button class="cmd-btn" onclick="b3dWeaponTest('lmg')">🔥 브렌/빅커스</button>
+    </div>
+  </div>
+</div>
+
+<!-- 3D CAD 설계도면 모달 -->
+<div id="cad-modal" class="modal-backdrop hidden">
+  <div class="modal-box">
+    <div class="modal-head">
+      <span>📐 3D CAD 설계도면 뷰어 (드래그 회전 · 줌)</span>
+      <button class="mini-btn red" onclick="closeCadModal()">닫기</button>
+    </div>
+    <div class="cad-body">
+      <canvas id="cadCanvas"></canvas>
+      <div class="cad-info" id="cad-info-text">
+        처칠 A22 보병전차<br/>풀-랭스 스폰슨 · 다중 로드휠 · X-Ray 내부 구조
+      </div>
+    </div>
+    <div class="cad-controls">
+      <div class="cad-tabs">
+        <button class="mini-btn gold" onclick="setCadType('churchill')">처칠 A22</button>
+        <button class="mini-btn" onclick="setCadType('ship')">전함</button>
+        <button class="mini-btn" onclick="setCadType('infantry')">보병분대</button>
+        <button class="mini-btn" onclick="setCadType('aa')">대공포</button>
+        <button class="mini-btn" onclick="setCadType('air')">스핏파이어</button>
+      </div>
+      <div class="cad-tabs">
+        <button class="mini-btn" onclick="toggleCadXray()">X-Ray 내부투시</button>
+        <button class="mini-btn" onclick="cadZoom(1.18)">＋</button>
+        <button class="mini-btn" onclick="cadZoom(0.84)">－</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 설정 & 음향 레퍼런스 모달 -->
+<div id="settings-modal" class="modal-backdrop hidden">
+  <div class="modal-box" style="max-width:520px; height:auto; max-height:86dvh;">
+    <div class="modal-head">
+      <span>⚙ 설정 · 영국군 화기 사운드</span>
+      <button class="mini-btn red" onclick="closeSettings()">닫기</button>
+    </div>
+    <div class="settings-body">
+      <div class="setting-row">
+        <span>효과음 음소거</span>
+        <button class="mini-btn" id="btn-mute" onclick="toggleMute()">ON (소리 켜짐)</button>
+      </div>
+      <div class="setting-row">
+        <span>마스터 볼륨</span>
+        <input type="range" min="0" max="1" step="0.05" value="0.7" oninput="setVolume(this.value)" />
+      </div>
+      <div style="font-weight:700; color:#f3d87d; margin-bottom:6px;">화기별 사운드 테스트 (Web Audio 합성)</div>
+      <div style="display:flex; flex-wrap:wrap; gap:5px; margin-bottom:12px;">
+        <button class="mini-btn" onclick="AudioFX.playRifle()">소총(리엔필드)</button>
+        <button class="mini-btn" onclick="AudioFX.playSMG()">기관단총(스텐)</button>
+        <button class="mini-btn" onclick="AudioFX.playLMG()">경/중기관총(브렌·빅커스)</button>
+        <button class="mini-btn" onclick="AudioFX.playPistol()">권총(웨블리·M1911)</button>
+        <button class="mini-btn" onclick="AudioFX.playShotgun()">산탄총(윈체스터 M12)</button>
+        <button class="mini-btn" onclick="AudioFX.playCannon()">전차포/야포</button>
+        <button class="mini-btn" onclick="AudioFX.playFlak()">대공포(AA)</button>
+      </div>
+      <div style="font-size:11px; color:#b8c7b3;">
+        <b>참고 유튜브 사운드 레퍼런스</b><br/>
+        · MG-34 / MG-42 / MP-40: <a href="http://www.youtube.com/watch?v=XpPcpoxWs1k" target="_blank">YouTube</a><br/>
+        · Tank Firing &amp; Artillery: <a href="http://www.youtube.com/watch?v=2mFxBobObGs" target="_blank">YouTube 1</a> / <a href="http://www.youtube.com/watch?v=Lfw33ThIEbs" target="_blank">YouTube 2</a><br/>
+        · Lee-Enfield / Vickers / Sten: <a href="http://www.youtube.com/watch?v=4xVYzczT_38" target="_blank">리엔필드</a> / <a href="http://www.youtube.com/watch?v=V4UCQZ0njWE" target="_blank">빅커스</a> / <a href="http://www.youtube.com/watch?v=yU4WdmYsoX8" target="_blank">스텐</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+
+<script>
+/* =========================================================
+   1. Web Audio 전투 음향 합성기 (영국군 화기 · 포병 · 대공포)
+========================================================= */
+const AudioFX = {
+  ctx: null,
+  muted: false,
+  volume: 0.7,
+  noiseBuffer: null,
+
+  unlock() {
+    try {
+      if (!this.ctx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        this.ctx = new AC();
+        this.createNoiseBuffer();
+      }
+      if (this.ctx.state === 'suspended') {
+        this.ctx.resume();
+      }
+      const badge = document.getElementById('lobby-audio-badge');
+      if (badge) badge.textContent = this.muted ? '🔇 음소거' : '🔊 사운드 활성';
+    } catch (e) {}
+  },
+
+  createNoiseBuffer() {
+    const sr = this.ctx.sampleRate;
+    const len = sr * 1.2;
+    const buf = this.ctx.createBuffer(1, len, sr);
+    const d = buf.getChannelData(0);
+    for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+    this.noiseBuffer = buf;
+  },
+
+  outGain(mult = 1) {
+    const g = this.ctx.createGain();
+    g.gain.value = (this.muted ? 0 : this.volume) * mult;
+    g.connect(this.ctx.destination);
+    return g;
+  },
+
+  playClick() {
+    this.unlock();
+    if (!this.ctx || this.muted) return;
+    const t = this.ctx.currentTime;
+    const osc = this.ctx.createOscillator();
+    const g = this.outGain(0.18);
+    osc.type = 'triangle';
+    osc.frequency.setValueAtTime(680, t);
+    osc.frequency.exponentialRampToValueAtTime(320, t + 0.05);
+    g.gain.exponentialRampToValueAtTime(0.001, t + 0.06);
+    osc.connect(g);
+    osc.start(t); osc.stop(t + 0.06);
+  },
+
+  burstNoise(delay, dur, filterFreq, q, gainVal, type = 'bandpass') {
+    const t = this.ctx.currentTime + delay;
+    const src = this.ctx.createBufferSource();
+    src.buffer = this.noiseBuffer;
+    const f = this.ctx.createBiquadFilter();
+    f.type = type;
+    f.frequency.setValueAtTime(filterFreq, t);
+    f.Q.value = q;
+    const g = this.outGain(gainVal);
+    g.gain.setValueAtTime(gainVal * this.volume, t);
+    g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+    src.connect(f);
+    f.connect(g);
+    src.start(t);
+    src.stop(t + dur);
+  },
+
+  // 소총: 리엔필드 SMLE / No.4 Mk I / 정글 카빈 / 패턴 1914 / 로스
+  playRifle() {
+    this.unlock();
+    if (!this.ctx || this.muted) return;
+    this.burstNoise(0, 0.14, 1800, 1.2, 0.65, 'highpass');
+    this.burstNoise(0.01, 0.24, 520, 0.8, 0.45, 'lowpass');
+    // 볼트 액션 느낌
+    this.burstNoise(0.28, 0.04, 3200, 4.0, 0.14, 'bandpass');
+  },
+
+  // 기관단총: 스텐 Mk II/III/V / 랜체스터
+  playSMG() {
+    this.unlock();
+    if (!this.ctx || this.muted) return;
+    for (let i = 0; i < 5; i++) {
+      this.burstNoise(i * 0.085, 0.075, 1150, 1.4, 0.42, 'bandpass');
+    }
+  },
+
+  // 경/중기관총: 브렌 / 루이스 / 빅커스 / 베사
+  playLMG() {
+    this.unlock();
+    if (!this.ctx || this.muted) return;
+    for (let i = 0; i < 6; i++) {
+      this.burstNoise(i * 0.105, 0.11, 780, 1.0, 0.52, 'bandpass');
+      this.burstNoise(i * 0.105, 0.07, 2200, 1.5, 0.26, 'highpass');
+    }
+  },
+
+  // 권총: 웨블리 / 엔필드 No.2 / 브라우닝 하이파워 / M1911A1
+  playPistol() {
+    this.unlock();
+    if (!this.ctx || this.muted) return;
+    this.burstNoise(0, 0.09, 1500, 1.1, 0.5, 'bandpass');
+    this.burstNoise(0.09, 0.03, 3600, 5.0, 0.12, 'bandpass');
+  },
+
+  // 산탄총: 레밍턴 M10 / 윈체스터 M12
+  playShotgun() {
+    this.unlock();
+    if (!this.ctx || this.muted) return;
+    this.burstNoise(0, 0.28, 380, 0.7, 0.85, 'lowpass');
+    this.burstNoise(0.32, 0.05, 2400, 3.0, 0.22, 'bandpass');
+    this.burstNoise(0.41, 0.05, 2800, 3.0, 0.24, 'bandpass');
+  },
+
+  // 전차포 / 야포 중저음 포격
+  playCannon() {
+    this.unlock();
+    if (!this.ctx || this.muted) return;
+    const t = this.ctx.currentTime;
+    const osc = this.ctx.createOscillator();
+    const g = this.outGain(0.85);
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(145, t);
+    osc.frequency.exponentialRampToValueAtTime(28, t + 0.45);
+    g.gain.exponentialRampToValueAtTime(0.001, t + 0.55);
+    osc.connect(g);
+    osc.start(t); osc.stop(t + 0.55);
+    this.burstNoise(0, 0.65, 290, 0.6, 0.9, 'lowpass');
+  },
+
+  // 대공포 (AA Flak)
+  playFlak() {
+    this.unlock();
+    if (!this.ctx || this.muted) return;
+    this.burstNoise(0, 0.18, 920, 1.6, 0.6, 'bandpass');
+    this.burstNoise(0.14, 0.22, 420, 0.9, 0.48, 'lowpass');
+  }
+};
+
+document.addEventListener('pointerdown', () => AudioFX.unlock(), { once: true });
+
+/* =========================================================
+   2. 전역 게임 상태
+========================================================= */
+let currentDifficulty = '중간';
+let toastTimer = null;
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.remove('hidden');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.add('hidden'), 2400);
+}
+
+function setDiff(d) {
+  AudioFX.playClick();
+  currentDifficulty = d;
+  document.querySelectorAll('.diff-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.diff === d);
+  });
+}
+
+function openSettings() {
+  AudioFX.playClick();
+  document.getElementById('settings-modal').classList.remove('hidden');
+}
+function closeSettings() {
+  AudioFX.playClick();
+  document.getElementById('settings-modal').classList.add('hidden');
+}
+function toggleMute() {
+  AudioFX.muted = !AudioFX.muted;
+  document.getElementById('btn-mute').textContent = AudioFX.muted ? 'OFF (음소거)' : 'ON (소리 켜짐)';
+  document.getElementById('lobby-audio-badge').textContent = AudioFX.muted ? '🔇 음소거' : '🔊 사운드 활성';
+}
+function setVolume(v) {
+  AudioFX.volume = parseFloat(v);
+}
+
+/* =========================================================
+   3. 야전 로비 (유니언 잭 & 임시지휘부 텐트)
+========================================================= */
+const lobbyCanvas = document.getElementById('lobbyCanvas');
+const lctx = lobbyCanvas.getContext('2d');
+let lobbyActive = true;
+let lTime = 0;
+
+function resizeAll() {
+  const w = window.innerWidth;
+  const h = window.innerHeight;
+  lobbyCanvas.width = w; lobbyCanvas.height = h;
+  mapCanvas.width = w; mapCanvas.height = h;
+  b3dCanvas.width = w; b3dCanvas.height = h;
+  const cadBox = cadCanvas.parentElement;
+  if (cadBox && cadBox.clientWidth > 0) {
+    cadCanvas.width = cadBox.clientWidth;
+    cadCanvas.height = cadBox.clientHeight;
+  }
+}
+window.addEventListener('resize', resizeAll);
+
+function drawUnionJack(ctx, x, y, w, h, t) {
+  const segs = 14;
+  const sw = w / segs;
+  for (let i = 0; i < segs; i++) {
+    const wave = Math.sin(t * 5.2 - i * 0.55) * (2.2 + i * 0.35);
+    const sx = x + i * sw;
+    const sy = y + wave;
+    // 파랑 바탕
+    ctx.fillStyle = '#012169';
+    ctx.fillRect(sx, sy, sw + 0.8, h);
+    // 흰 십자
+    const cy = sy + h / 2;
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(sx, cy - h * 0.17, sw + 0.8, h * 0.34);
+    // 빨강 십자
+    ctx.fillStyle = '#C8102E';
+    ctx.fillRect(sx, cy - h * 0.1, sw + 0.8, h * 0.2);
+    if (i >= 5 && i <= 8) {
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(sx, sy, sw + 0.8, h);
+      if (i >= 6 && i <= 7) {
+        ctx.fillStyle = '#C8102E';
+        ctx.fillRect(sx, sy, sw + 0.8, h);
+      }
+    }
+    // 음영
+    ctx.fillStyle = `rgba(0,0,0,${(Math.cos(t * 5.2 - i * 0.55) * 0.5 + 0.5) * 0.16})`;
+    ctx.fillRect(sx, sy, sw + 0.8, h);
+  }
+}
+
+function renderLobby() {
+  if (!lobbyActive) return;
+  lTime += 0.016;
+  const w = lobbyCanvas.width, h = lobbyCanvas.height;
+  // 저녁 하늘
+  const sky = lctx.createLinearGradient(0, 0, 0, h * 0.72);
+  sky.addColorStop(0, '#101c2d');
+  sky.addColorStop(0.55, '#2b3952');
+  sky.addColorStop(1, '#c97b4b');
+  lctx.fillStyle = sky;
+  lctx.fillRect(0, 0, w, h);
+
+  // 구름
+  lctx.fillStyle = 'rgba(255, 220, 185, 0.12)';
+  for (let i = 0; i < 6; i++) {
+    const cx = ((i * 210 + lTime * 14) % (w + 260)) - 130;
+    const cy = h * (0.14 + (i % 3) * 0.09);
+    lctx.beginPath();
+    lctx.ellipse(cx, cy, 85, 22, 0, 0, Math.PI * 2);
+    lctx.fill();
+  }
+
+  // 지면 언덕
+  lctx.fillStyle = '#18211b';
+  lctx.fillRect(0, h * 0.68, w, h * 0.32);
+
+  // 임시지휘부 텐트
+  const tx = w * 0.66, ty = h * 0.69;
+  const glow = lctx.createRadialGradient(tx, ty - 15, 6, tx, ty - 10, 140);
+  glow.addColorStop(0, 'rgba(255, 195, 95, 0.45)');
+  glow.addColorStop(1, 'rgba(255, 195, 95, 0)');
+  lctx.fillStyle = glow;
+  lctx.fillRect(tx - 150, ty - 120, 300, 200);
+
+  lctx.fillStyle = '#3b4531';
+  lctx.beginPath();
+  lctx.moveTo(tx - 95, ty + 20);
+  lctx.lineTo(tx - 55, ty - 58);
+  lctx.lineTo(tx + 55, ty - 58);
+  lctx.lineTo(tx + 95, ty + 20);
+  lctx.closePath();
+  lctx.fill();
+  // 텐트 입구 불빛
+  lctx.fillStyle = '#f2b857';
+  lctx.beginPath();
+  lctx.moveTo(tx - 18, ty + 20);
+  lctx.lineTo(tx, ty - 28);
+  lctx.lineTo(tx + 18, ty + 20);
+  lctx.closePath();
+  lctx.fill();
+
+  // 영국 국기 게양대
+  const px = w * 0.46, py = h * 0.7;
+  lctx.strokeStyle = '#9aa3ad';
+  lctx.lineWidth = 4;
+  lctx.beginPath();
+  lctx.moveTo(px, py + 14);
+  lctx.lineTo(px, py - 195);
+  lctx.stroke();
+  drawUnionJack(lctx, px + 2, py - 192, 108, 62, lTime);
+
+  requestAnimationFrame(renderLobby);
+}
+
+/* =========================================================
+   4. 2D 전략 지도 (영국 해협 도하 금지 · 대공 규칙 · 런던 방어)
+========================================================= */
+const mapCanvas = document.getElementById('mapCanvas');
+const mctx = mapCanvas.getContext('2d');
+let mapActive = false;
+let camX = 0, camY = 0;
+let isDraggingMap = false, dragStartX = 0, dragStartY = 0, movedDist = 0;
+
+const world = {
+  width: 1100,
+  height: 620,
+  londonDefense: 100,
+  resources: 180,
+  lancasterPct: 100,
+  selectedId: null,
+  units: []
+};
+
+function isLand(x, y) {
+  // 브리튼 섬 (영국 본토)
+  if (x >= 110 && x <= 390 && y >= 110 && y <= 380) return true;
+  // 유럽 대륙 (서유럽/프랑스/독일 방향)
+  if (x >= 520 && x <= 1060 && y >= 90 && y <= 570) return true;
+  return false;
+}
+
+function initUnits() {
+  world.londonDefense = 100;
+  world.resources = currentDifficulty === '쉬움' ? 240 : currentDifficulty === '헬' ? 140 : 180;
+  world.lancasterPct = 100;
+  world.selectedId = null;
+  world.units = [
+    // 영국군
+    { id: 1, side: 'uk', type: 'tank', name: '처칠 (A22) 1전차대', x: 250, y: 260, hp: 100, maxHp: 100 },
+    { id: 2, side: 'uk', type: 'infantry', name: '영국 제1보병분대', x: 310, y: 310, hp: 100, maxHp: 100 },
+    { id: 3, side: 'uk', type: 'aa', name: 'QF 3.7인치 대공포대', x: 205, y: 205, hp: 100, maxHp: 100 },
+    { id: 4, side: 'uk', type: 'ship', name: 'HMS 킹 조지 5세급', x: 455, y: 295, hp: 100, maxHp: 100 },
+    { id: 5, side: 'uk', type: 'air', name: '스핏파이어 편대', x: 360, y: 170, hp: 100, maxHp: 100 },
+    // 추축군
+    { id: 101, side: 'axis', type: 'tank', name: '독일 4호 전차대', x: 640, y: 280, hp: 100, maxHp: 100 },
+    { id: 102, side: 'axis', type: 'tank', name: '독일 판터 전차대', x: 750, y: 360, hp: 100, maxHp: 100 },
+    { id: 103, side: 'axis', type: 'infantry', name: '국방군 보병연대', x: 610, y: 380, hp: 100, maxHp: 100 },
+    { id: 104, side: 'axis', type: 'aa', name: '88mm FlaK 대공포', x: 690, y: 220, hp: 100, maxHp: 100 },
+    { id: 105, side: 'axis', type: 'ship', name: '독일 구축함', x: 475, y: 420, hp: 100, maxHp: 100 },
+    { id: 106, side: 'axis', type: 'air', name: 'Bf 109 편대', x: 560, y: 185, hp: 100, maxHp: 100 }
+  ];
+  centerMap();
+  updateHUD();
+}
+
+function centerMap() {
+  camX = Math.max(0, (world.width - mapCanvas.width) * 0.42);
+  camY = Math.max(0, (world.height - mapCanvas.height) * 0.38);
+}
+
+function dpadMove(dx, dy) {
+  AudioFX.playClick();
+  const sel = world.units.find(u => u.id === world.selectedId && u.side === 'uk');
+  if (sel) {
+    const nx = sel.x + dx * 32;
+    const ny = sel.y + dy * 32;
+    // 지상군은 바다 도하 금지
+    if (['tank', 'infantry', 'aa'].includes(sel.type) && !isLand(nx, ny)) {
+      showToast('⚠ 지상 부대(전차·보병·대공포)는 바다를 건널 수 없습니다.');
+      return;
+    }
+    if (sel.type === 'ship' && isLand(nx, ny)) {
+      showToast('⚠ 전함은 육지로 올라갈 수 없습니다.');
+      return;
+    }
+    sel.x = Math.max(20, Math.min(world.width - 20, nx));
+    sel.y = Math.max(60, Math.min(world.height - 20, ny));
+  } else {
+    camX = Math.max(0, Math.min(world.width - mapCanvas.width, camX + dx * 60));
+    camY = Math.max(0, Math.min(world.height - mapCanvas.height, camY + dy * 60));
+  }
+}
+
+mapCanvas.addEventListener('pointerdown', (e) => {
+  AudioFX.unlock();
+  isDraggingMap = true;
+  dragStartX = e.clientX;
+  dragStartY = e.clientY;
+  movedDist = 0;
+});
+mapCanvas.addEventListener('pointermove', (e) => {
+  if (!isDraggingMap) return;
+  const dx = e.clientX - dragStartX;
+  const dy = e.clientY - dragStartY;
+  movedDist += Math.hypot(dx, dy);
+  dragStartX = e.clientX;
+  dragStartY = e.clientY;
+  camX = Math.max(0, Math.min(Math.max(0, world.width - mapCanvas.width), camX - dx));
+  camY = Math.max(0, Math.min(Math.max(0, world.height - mapCanvas.height), camY - dy));
+});
+mapCanvas.addEventListener('pointerup', (e) => {
+  isDraggingMap = false;
+  if (movedDist < 10) {
+    const r = mapCanvas.getBoundingClientRect();
+    const wx = e.clientX - r.left + camX;
+    const wy = e.clientY - r.top + camY;
+    const hit = world.units.find(u => Math.hypot(u.x - wx, u.y - wy) < 26);
+    if (hit) {
+      AudioFX.playClick();
+      world.selectedId = hit.id;
+      updateUnitCard(hit);
+    } else if (world.selectedId) {
+      const sel = world.units.find(u => u.id === world.selectedId && u.side === 'uk');
+      if (sel) {
+        if (['tank', 'infantry', 'aa'].includes(sel.type) && !isLand(wx, wy)) {
+          showToast('⚠ 지상 부대는 영국 해협·바다를 건널 수 없습니다!');
+          return;
+        }
+        if (sel.type === 'ship' && isLand(wx, wy)) {
+          showToast('⚠ 전함은 육지로 이동할 수 없습니다!');
+          return;
+        }
+        sel.x = wx; sel.y = wy;
+        AudioFX.playClick();
+      }
+    }
+  }
+});
+
+function updateUnitCard(u) {
+  const card = document.getElementById('unit-info-card');
+  const label = { tank:'전차', infantry:'보병', aa:'대공포', ship:'전함', air:'항공기' }[u.type];
+  card.innerHTML = `<h3>${u.side === 'uk' ? '🇬🇧' : '✠'} ${u.name}</h3>
+    <p>병종: <b>${label}</b> · 체력: ${u.hp}/${u.maxHp}</p>
+    <p style="color:#a8c7a3;">${u.type==='aa'||u.type==='air'?'대공 요격 가능':'항공기 공격 불가 (지상/해상 전용)'}</p>`;
+}
+
+function updateHUD() {
+  document.getElementById('hud-london').textContent = `🇬🇧 런던 방어 ${Math.round(world.londonDefense)}%`;
+  document.getElementById('hud-res').textContent = `⚙️ 물자 ${world.resources}`;
+  document.getElementById('hud-bomb').textContent = `💣 랭커스터 ${Math.round(world.lancasterPct)}%`;
+  const enemies = world.units.filter(u => u.side === 'axis').length;
+  document.getElementById('hud-enemy').textContent = `적군 ${enemies}`;
+}
+
+function fireArtillery() {
+  AudioFX.playCannon();
+  const targetTank = world.units.find(u => u.side === 'axis' && u.type === 'tank');
+  if (targetTank) {
+    world.units = world.units.filter(u => u.id !== targetTank.id);
+    showToast(`🎯 포격 명중! ${targetTank.name} 1발 격파!`);
+  } else {
+    const anyGround = world.units.find(u => u.side === 'axis' && u.type !== 'air');
+    if (anyGround) {
+      anyGround.hp -= 50;
+      if (anyGround.hp <= 0) world.units = world.units.filter(u => u.id !== anyGround.id);
+      showToast(`🎯 포격 지원 사격: ${anyGround.name}`);
+    } else {
+      showToast('포격 가능한 지상·해상 적 부대가 없습니다.');
+    }
+  }
+  updateHUD();
+}
+
+function callAirSupport() {
+  AudioFX.playLMG();
+  const targetAir = world.units.find(u => u.side === 'axis' && u.type === 'air');
+  if (targetAir) {
+    targetAir.hp -= 50;
+    if (targetAir.hp <= 0) world.units = world.units.filter(u => u.id !== targetAir.id);
+    showToast('✈️ 스핏파이어 공중전! 적 항공기 요격');
+  } else {
+    const anyEnemy = world.units.find(u => u.side === 'axis');
+    if (anyEnemy) {
+      anyEnemy.hp -= 35;
+      if (anyEnemy.hp <= 0) world.units = world.units.filter(u => u.id !== anyEnemy.id);
+      showToast(`✈️ 공중지원 타격: ${anyEnemy.name}`);
+    }
+  }
+  updateHUD();
+}
+
+function callLancasterBomb() {
+  if (world.lancasterPct < 100) {
+    showToast('랭커스터 폭격 게이지가 100%일 때 사용 가능합니다.');
+    return;
+  }
+  AudioFX.playCannon();
+  world.lancasterPct = 0;
+  let hits = 0;
+  world.units.forEach(u => {
+    if (u.side === 'axis' && u.type !== 'air') {
+      u.hp -= 65;
+      hits++;
+    }
+  });
+  world.units = world.units.filter(u => u.hp > 0);
+  showToast(`💣 아브로 랭커스터 융단폭격! 적 ${hits}개 부대 타격`);
+  updateHUD();
+}
+
+function fireAAVolley() {
+  const hasAA = world.units.some(u => u.side === 'uk' && u.type === 'aa');
+  if (!hasAA) {
+    showToast('배치된 대공포가 없습니다.');
+    return;
+  }
+  AudioFX.playFlak();
+  const enemyAir = world.units.find(u => u.side === 'axis' && u.type === 'air');
+  if (enemyAir) {
+    enemyAir.hp -= 60;
+    if (enemyAir.hp <= 0) world.units = world.units.filter(u => u.id !== enemyAir.id);
+    showToast('🎯 대공포 사격! 적 항공기 타격');
+  } else {
+    showToast('상공에 침투한 적 항공기가 없습니다.');
+  }
+  updateHUD();
+}
+
+function recruitUnit(type) {
+  const cost = type === 'tank' ? 60 : 40;
+  if (world.resources < cost) {
+    showToast('물자가 부족합니다.');
+    return;
+  }
+  AudioFX.playClick();
+  world.resources -= cost;
+  const id = Date.now();
+  world.units.push({
+    id, side: 'uk', type,
+    name: type === 'tank' ? '처칠 (A22) 증원' : '보포스 40mm 대공포',
+    x: 240 + Math.random() * 80,
+    y: 230 + Math.random() * 90,
+    hp: 100, maxHp: 100
+  });
+  showToast(`${type === 'tank' ? '처칠(A22) 전차' : '대공포'} 배치 완료!`);
+  updateHUD();
+}
+
+function drawMapUnitIcon(ctx, u) {
+  ctx.save();
+  ctx.translate(u.x, u.y);
+  const isUk = u.side === 'uk';
+  ctx.fillStyle = isUk ? '#2f6ea8' : '#8f2e2e';
+  ctx.strokeStyle = world.selectedId === u.id ? '#ffe066' : '#e8edf0';
+  ctx.lineWidth = world.selectedId === u.id ? 2.8 : 1.4;
+
+  if (u.type === 'tank') {
+    ctx.fillRect(-14, -9, 28, 18);
+    ctx.strokeRect(-14, -9, 28, 18);
+    ctx.fillStyle = '#d8e0d0';
+    ctx.fillRect(-5, -5, 10, 10);
+    ctx.fillRect(4, -2, 13, 4);
+  } else if (u.type === 'ship') {
+    ctx.beginPath();
+    ctx.moveTo(-18, 2); ctx.lineTo(14, 2); ctx.lineTo(20, -4); ctx.lineTo(-16, -4);
+    ctx.closePath();
+    ctx.fill(); ctx.stroke();
+  } else if (u.type === 'infantry') {
+    ctx.beginPath(); ctx.arc(0, 0, 11, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#fff'; ctx.font = 'bold 11px sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText('⚔', 0, 4);
+  } else if (u.type === 'aa') {
+    ctx.beginPath(); ctx.arc(0, 0, 11, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.strokeStyle = '#d8f582'; ctx.lineWidth = 2.5;
+    ctx.beginPath(); ctx.moveTo(-5, 5); ctx.lineTo(8, -8); ctx.stroke();
+  } else {
+    ctx.beginPath();
+    ctx.moveTo(0, -13); ctx.lineTo(14, 8); ctx.lineTo(0, 3); ctx.lineTo(-14, 8);
+    ctx.closePath();
+    ctx.fill(); ctx.stroke();
+  }
+
+  // 체력바
+  ctx.fillStyle = 'rgba(0,0,0,0.65)';
+  ctx.fillRect(-14, -18, 28, 4);
+  ctx.fillStyle = isUk ? '#6ce07d' : '#ff6b6b';
+  ctx.fillRect(-14, -18, 28 * Math.max(0, u.hp / u.maxHp), 4);
+  ctx.restore();
+}
+
+let mapTick = 0;
+function renderMap() {
+  if (!mapActive) return;
+  mapTick++;
+  if (mapTick % 60 === 0) {
+    world.lancasterPct = Math.min(100, world.lancasterPct + 4);
+    // 적 항공기가 런던 상공(x < 400)에 실제 침투했을 때만 방어선 하락
+    const londonRaid = world.units.some(u => u.side === 'axis' && u.type === 'air' && u.x < 400);
+    if (londonRaid) {
+      world.londonDefense = Math.max(0, world.londonDefense - 2);
+    } else {
+      world.londonDefense = Math.min(100, world.londonDefense + 1);
+    }
+    updateHUD();
+  }
+
+  const w = mapCanvas.width, h = mapCanvas.height;
+  mctx.fillStyle = '#1b3d59'; // 바다
+  mctx.fillRect(0, 0, w, h);
+
+  mctx.save();
+  mctx.translate(-camX, -camY);
+
+  // 해협 격자
+  mctx.strokeStyle = 'rgba(255,255,255,0.06)';
+  for (let x = 0; x < world.width; x += 60) {
+    mctx.beginPath(); mctx.moveTo(x, 0); mctx.lineTo(x, world.height); mctx.stroke();
+  }
+  for (let y = 0; y < world.height; y += 60) {
+    mctx.beginPath(); mctx.moveTo(0, y); mctx.lineTo(world.width, y); mctx.stroke();
+  }
+
+  // 영국 본토 (육지)
+  mctx.fillStyle = '#476640';
+  mctx.strokeStyle = '#d4d0a5';
+  mctx.lineWidth = 2;
+  mctx.fillRect(110, 110, 280, 270);
+  mctx.strokeRect(110, 110, 280, 270);
+  mctx.fillStyle = '#eef2e6';
+  mctx.font = 'bold 14px sans-serif';
+  mctx.fillText('영국 본토 (런던)', 170, 145);
+
+  // 유럽 대륙 (육지)
+  mctx.fillStyle = '#5a5f42';
+  mctx.fillRect(520, 90, 540, 480);
+  mctx.strokeRect(520, 90, 540, 480);
+  mctx.fillStyle = '#f0dec0';
+  mctx.fillText('유럽 대륙 (서부 · 중부 전선)', 660, 130);
+
+  mctx.fillStyle = 'rgba(180,220,255,0.45)';
+  mctx.font = '12px sans-serif';
+  mctx.fillText('영국 해협 (지상군 도하 불가)', 398, 250);
+
+  world.units.forEach(u => drawMapUnitIcon(mctx, u));
+  mctx.restore();
+
+  requestAnimationFrame(renderMap);
+}
+
+/* =========================================================
+   5. 3D CAD 설계도면 뷰어 (처칠 A22 컷어웨이 / 전함 / 보병 / 대공포 / 항공기)
+========================================================= */
+const cadCanvas = document.getElementById('cadCanvas');
+const cctx = cadCanvas.getContext('2d');
+let cadOpen = false, cadType = 'churchill', cadXray = false;
+let cadRotY = 0.65, cadRotX = 0.38, cadScale = 1.15;
+let cadDrag = false, cadLX = 0, cadLY = 0;
+
+function openCadModal() {
+  AudioFX.playClick();
+  cadOpen = true;
+  document.getElementById('cad-modal').classList.remove('hidden');
+  resizeAll();
+  renderCad();
+}
+function closeCadModal() {
+  AudioFX.playClick();
+  cadOpen = false;
+  document.getElementById('cad-modal').classList.add('hidden');
+}
+function setCadType(t) {
+  AudioFX.playClick();
+  cadType = t;
+  const info = {
+    churchill: '처칠 A22 보병전차<br/>풀-랭스 스폰슨 · 다중 로드휠 · X-Ray 내부 구조',
+    ship: 'HMS 킹 조지 5세급 전함<br/>선체 · 함교 · 연돌 · 쌍연장 주포탑 분리 3D 모델',
+    infantry: '영국 보병 분대<br/>철모 · 리엔필드 소총 · PIAT 대전차화기 배치',
+    aa: 'QF 3.7인치 중대공포<br/>십자 포가 · 포방패 · 고각 포신 (전용 대공 요격)',
+    air: '슈퍼마린 스핏파이어<br/>타원형 주익 · 동체 · 캐노피 · 꼬리날개'
+  };
+  document.getElementById('cad-info-text').innerHTML = info[t];
+}
+function toggleCadXray() { AudioFX.playClick(); cadXray = !cadXray; }
+function cadZoom(f) { AudioFX.playClick(); cadScale = Math.max(0.6, Math.min(2.2, cadScale * f)); }
+
+cadCanvas.addEventListener('pointerdown', e => { cadDrag = true; cadLX = e.clientX; cadLY = e.clientY; });
+cadCanvas.addEventListener('pointermove', e => {
+  if (!cadDrag) return;
+  cadRotY += (e.clientX - cadLX) * 0.012;
+  cadRotX = Math.max(-0.8, Math.min(1.1, cadRotX + (e.clientY - cadLY) * 0.01));
+  cadLX = e.clientX; cadLY = e.clientY;
+});
+cadCanvas.addEventListener('pointerup', () => cadDrag = false);
+
+function proj3D(x, y, z, cx, cy) {
+  const cy1 = Math.cos(cadRotY), sy1 = Math.sin(cadRotY);
+  const x1 = x * cy1 - z * sy1;
+  const z1 = x * sy1 + z * cy1;
+  const cx1 = Math.cos(cadRotX), sx1 = Math.sin(cadRotX);
+  const y2 = y * cx1 - z1 * sx1;
+  const z2 = y * sx1 + z1 * cx1;
+  const p = 360 / (360 + z2) * cadScale;
+  return { x: cx + x1 * p, y: cy + y2 * p, p };
+}
+
+function drawBox3D(x, y, z, w, h, d, stroke, fill, cx, cy) {
+  const hw = w/2, hh = h/2, hd = d/2;
+  const pts = [
+    proj3D(x-hw,y-hh,z-hd,cx,cy), proj3D(x+hw,y-hh,z-hd,cx,cy),
+    proj3D(x+hw,y+hh,z-hd,cx,cy), proj3D(x-hw,y+hh,z-hd,cx,cy),
+    proj3D(x-hw,y-hh,z+hd,cx,cy), proj3D(x+hw,y-hh,z+hd,cx,cy),
+    proj3D(x+hw,y+hh,z+hd,cx,cy), proj3D(x-hw,y+hh,z+hd,cx,cy)
+  ];
+  const edges = [[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]];
+  if (fill) {
+    cctx.fillStyle = fill;
+    cctx.beginPath();
+    cctx.moveTo(pts[4].x, pts[4].y); cctx.lineTo(pts[5].x, pts[5].y);
+    cctx.lineTo(pts[6].x, pts[6].y); cctx.lineTo(pts[7].x, pts[7].y);
+    cctx.closePath(); cctx.fill();
+  }
+  cctx.strokeStyle = stroke;
+  cctx.lineWidth = 1.6;
+  edges.forEach(([a, b]) => {
+    cctx.beginPath();
+    cctx.moveTo(pts[a].x, pts[a].y);
+    cctx.lineTo(pts[b].x, pts[b].y);
+    cctx.stroke();
+  });
+}
+
+function renderCad() {
+  if (!cadOpen) return;
+  const w = cadCanvas.width, h = cadCanvas.height;
+  const cx = w / 2, cy = h / 2 + 12;
+  cctx.clearRect(0, 0, w, h);
+
+  // CAD 배경 격자
+  cctx.strokeStyle = 'rgba(80, 175, 240, 0.1)';
+  for (let gx = 0; gx < w; gx += 32) { cctx.beginPath(); cctx.moveTo(gx,0); cctx.lineTo(gx,h); cctx.stroke(); }
+  for (let gy = 0; gy < h; gy += 32) { cctx.beginPath(); cctx.moveTo(0,gy); cctx.lineTo(w,gy); cctx.stroke(); }
+
+  const hullFill = cadXray ? 'rgba(65,160,220,0.12)' : 'rgba(92,102,68,0.45)';
+  const wire = cadXray ? '#7fd0ff' : '#d6d09c';
+
+  if (cadType === 'churchill') {
+    // 풀-랭스 스폰슨 & 궤도
+    drawBox3D(0, 12, 0, 168, 34, 88, wire, hullFill, cx, cy);
+    drawBox3D(0, 26, -42, 176, 26, 18, wire, hullFill, cx, cy);
+    drawBox3D(0, 26, 42, 176, 26, 18, wire, hullFill, cx, cy);
+    // 다중 로드휠 11쌍
+    for (let i = -5; i <= 5; i++) {
+      drawBox3D(i * 13, 35, -42, 8, 8, 12, '#a8e0ff', null, cx, cy);
+      drawBox3D(i * 13, 35, 42, 8, 8, 12, '#a8e0ff', null, cx, cy);
+    }
+    // 중앙 포탑 & 주포
+    drawBox3D(-6, -20, 0, 62, 30, 56, wire, hullFill, cx, cy);
+    drawBox3D(55, -20, 0, 64, 6, 6, '#ffe07d', null, cx, cy);
+    if (cadXray) {
+      drawBox3D(45, 8, 0, 36, 18, 30, '#ff9c42', 'rgba(255,156,66,0.28)', cx, cy); // 조종석
+      drawBox3D(-56, 8, 0, 44, 20, 36, '#ff6161', 'rgba(255,97,97,0.28)', cx, cy); // 기관실
+    }
+  } else if (cadType === 'ship') {
+    drawBox3D(0, 18, 0, 210, 24, 48, '#8ad4ff', 'rgba(90,115,135,0.45)', cx, cy);
+    drawBox3D(-10, -14, 0, 58, 36, 26, wire, 'rgba(130,150,165,0.4)', cx, cy);
+    drawBox3D(64, -2, 0, 26, 16, 24, wire, null, cx, cy);
+    drawBox3D(88, -2, 0, 32, 4, 4, '#ffe07d', null, cx, cy);
+  } else if (cadType === 'infantry') {
+    for (let i = -1; i <= 1; i++) {
+      drawBox3D(i * 42, 10, (i === 0 ? -16 : 16), 16, 40, 14, wire, hullFill, cx, cy);
+      drawBox3D(i * 42, -18, (i === 0 ? -16 : 16), 14, 14, 14, '#e6d8a8', null, cx, cy);
+      drawBox3D(i * 42 + 16, 4, (i === 0 ? -16 : 16), 28, 3, 3, '#ffe07d', null, cx, cy);
+    }
+  } else if (cadType === 'aa') {
+    drawBox3D(0, 28, 0, 110, 8, 18, wire, hullFill, cx, cy);
+    drawBox3D(0, 28, 0, 18, 8, 110, wire, hullFill, cx, cy);
+    drawBox3D(0, 4, 0, 30, 32, 30, wire, hullFill, cx, cy);
+    drawBox3D(24, -28, 0, 74, 6, 6, '#9cf582', null, cx, cy);
+  } else {
+    drawBox3D(0, 0, 0, 150, 16, 20, wire, hullFill, cx, cy);
+    drawBox3D(-10, 2, 0, 34, 6, 170, '#8ad4ff', 'rgba(85,155,210,0.3)', cx, cy);
+    drawBox3D(-65, -14, 0, 20, 26, 6, wire, null, cx, cy);
+  }
+
+  requestAnimationFrame(renderCad);
+}
+
+/* =========================================================
+   6. 3D 전장 (1분 작전)
+========================================================= */
+const b3dCanvas = document.getElementById('battle3dCanvas');
+const bctx = b3dCanvas.getContext('2d');
+let b3dActive = false, b3dTime = 60, b3dKills = 0, b3dUnits = [];
+
+function enterBattle3D() {
+  AudioFX.playClick();
+  mapActive = false;
+  b3dActive = true;
+  b3dTime = 60;
+  b3dKills = 0;
+  b3dUnits = [
+    { side: 'uk', type: 'tank', x: 160, y: 200, tx: 160, ty: 200, hp: 100 },
+    { side: 'uk', type: 'infantry', x: 210, y: 280, tx: 210, ty: 280, hp: 100 },
+    { side: 'uk', type: 'aa', x: 120, y: 150, tx: 120, ty: 150, hp: 100 },
+    { side: 'axis', type: 'tank', x: 560, y: 190, tx: 560, ty: 190, hp: 100 },
+    { side: 'axis', type: 'tank', x: 620, y: 290, tx: 620, ty: 290, hp: 100 },
+    { side: 'axis', type: 'air', x: 480, y: 110, tx: 480, ty: 110, hp: 100 }
+  ];
+  document.getElementById('map-screen').classList.add('hidden');
+  document.getElementById('battle3d-screen').classList.remove('hidden');
+  resizeAll();
+  renderB3D();
+}
+
+function exitBattle3D(msg) {
+  b3dActive = false;
+  mapActive = true;
+  document.getElementById('battle3d-screen').classList.add('hidden');
+  document.getElementById('map-screen').classList.remove('hidden');
+  showToast(msg || '작전 종료');
+  renderMap();
+}
+
+b3dCanvas.addEventListener('pointerdown', e => {
+  if (!b3dActive) return;
+  AudioFX.unlock();
+  const r = b3dCanvas.getBoundingClientRect();
+  const x = e.clientX - r.left, y = e.clientY - r.top;
+  b3dUnits.filter(u => u.side === 'uk' && u.type !== 'aa').forEach(u => {
+    u.tx = x + (Math.random() - 0.5) * 40;
+    u.ty = y + (Math.random() - 0.5) * 40;
+  });
+  AudioFX.playRifle();
+});
+
+function b3dArtillery() {
+  AudioFX.playCannon();
+  const t = b3dUnits.find(u => u.side === 'axis' && u.type === 'tank');
+  if (t) {
+    b3dUnits = b3dUnits.filter(u => u !== t);
+    b3dKills++;
+    showToast('🎯 전차 1격파 명중!');
+  }
+}
+function b3dAAFire() {
+  AudioFX.playFlak();
+  const a = b3dUnits.find(u => u.side === 'axis' && u.type === 'air');
+  if (a) {
+    a.hp -= 55;
+    if (a.hp <= 0) { b3dUnits = b3dUnits.filter(u => u !== a); b3dKills++; }
+    showToast('🎯 대공포 사격 명중!');
+  }
+}
+function b3dAirStrike() {
+  AudioFX.playLMG();
+  const e = b3dUnits.find(u => u.side === 'axis');
+  if (e) {
+    e.hp -= 45;
+    if (e.hp <= 0) { b3dUnits = b3dUnits.filter(u => u !== e); b3dKills++; }
+    showToast('✈️ 스핏파이어 공중지원!');
+  }
+}
+function b3dWeaponTest(k) {
+  if (k === 'rifle') AudioFX.playRifle();
+  else AudioFX.playLMG();
+}
+
+let b3dFrame = 0;
+function renderB3D() {
+  if (!b3dActive) return;
+  b3dFrame++;
+  if (b3dFrame % 60 === 0) {
+    b3dTime--;
+    if (b3dTime <= 0) { exitBattle3D('Win! 1분 작전 완수'); return; }
+  }
+  const w = b3dCanvas.width, h = b3dCanvas.height;
+  bctx.fillStyle = '#263125';
+  bctx.fillRect(0, 0, w, h);
+
+  // 원근 격자
+  bctx.strokeStyle = 'rgba(200,220,175,0.12)';
+  for (let gx = 0; gx < w; gx += 48) { bctx.beginPath(); bctx.moveTo(gx, 0); bctx.lineTo(gx, h); bctx.stroke(); }
+  for (let gy = 0; gy < h; gy += 48) { bctx.beginPath(); bctx.moveTo(0, gy); bctx.lineTo(w, gy); bctx.stroke(); }
+
+  b3dUnits.forEach(u => {
+    u.x += (u.tx - u.x) * 0.04;
+    u.y += (u.ty - u.y) * 0.04;
+    bctx.save();
+    bctx.translate(u.x, u.y);
+    bctx.fillStyle = u.side === 'uk' ? '#4a85bf' : '#b84242';
+    if (u.type === 'tank') {
+      bctx.fillRect(-18, -12, 36, 24);
+      bctx.fillStyle = '#d9d5b0';
+      bctx.fillRect(4, -3, 20, 6);
+    } else if (u.type === 'infantry') {
+      bctx.beginPath(); bctx.arc(0, 0, 10, 0, Math.PI * 2); bctx.fill();
+    } else if (u.type === 'aa') {
+      bctx.fillRect(-12, -12, 24, 24);
+      bctx.strokeStyle = '#b4f56c'; bctx.lineWidth = 3;
+      bctx.beginPath(); bctx.moveTo(0,0); bctx.lineTo(14,-14); bctx.stroke();
+    } else {
+      bctx.beginPath(); bctx.moveTo(0,-16); bctx.lineTo(18,12); bctx.lineTo(-18,12); bctx.closePath(); bctx.fill();
+    }
+    bctx.restore();
+  });
+
+  const ukCount = b3dUnits.filter(u => u.side === 'uk').length;
+  document.getElementById('b3d-timer').textContent = `⏱ 00:${String(Math.max(0, b3dTime)).padStart(2, '0')}`;
+  document.getElementById('b3d-score').textContent = `격파 ${b3dKills} · 아군 ${ukCount}`;
+
+  requestAnimationFrame(renderB3D);
+}
+
+/* =========================================================
+   7. 시작 / 로비 전환
+========================================================= */
+function startGame() {
+  AudioFX.unlock();
+  AudioFX.playClick();
+  lobbyActive = false;
+  mapActive = true;
+  document.getElementById('lobby-screen').classList.add('hidden');
+  document.getElementById('map-screen').classList.remove('hidden');
+  resizeAll();
+  initUnits();
+  renderMap();
+}
+
+function backToLobby() {
+  AudioFX.playClick();
+  mapActive = false;
+  lobbyActive = true;
+  document.getElementById('map-screen').classList.add('hidden');
+  document.getElementById('lobby-screen').classList.remove('hidden');
+  renderLobby();
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+  resizeAll();
+  renderLobby();
+});
+</script>
+</body>
+</html>
